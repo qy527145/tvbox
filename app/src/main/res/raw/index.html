@@ -117,6 +117,46 @@
 					</div>
 					<div class="weui-form" style="padding-top: 50px; min-height: 0;">
 						<div class="weui-form__text-area">
+							<h2 class="weui-form__title">UA 设置</h2>
+							<div class="weui-form__desc">留空保存即恢复默认值</div>
+						</div>
+						<div class="weui-form__control-area" style="margin-bottom: 0px !important;">
+							<div class="weui-cells__group weui-cells__group_form">
+								<div class="weui-cells__title">点播源 UA（配置/jar 拉取，及源未指定 UA 时的点播播放）</div>
+								<div class="weui-cells">
+									<div class="weui-cell weui-cell_active weui-cell_vcode weui-cell_wrap">
+										<div class="weui-cell__bd weui-flex">
+											<input id="vod_ua"
+													class="weui-input weui-cell__control weui-cell__control_flex"
+													type="text" value="" placeholder="点播源 User-Agent" />
+											<button onclick="saveUa('vod'); return false;"
+													class="weui-cell__control weui-btn weui-btn_default weui-vcode-btn">保存</button>
+										</div>
+									</div>
+									<div class="weui-cell" style="padding-top: 0;">
+										<div class="weui-cell__bd" id="vod_ua_tip" style="font-size: 12px; color: #888; word-break: break-all;"></div>
+									</div>
+								</div>
+								<div class="weui-cells__title">直播源 UA（直播列表拉取，及未命中 livePlayHeaders 时的直播播放）</div>
+								<div class="weui-cells">
+									<div class="weui-cell weui-cell_active weui-cell_vcode weui-cell_wrap">
+										<div class="weui-cell__bd weui-flex">
+											<input id="live_ua"
+													class="weui-input weui-cell__control weui-cell__control_flex"
+													type="text" value="" placeholder="直播源 User-Agent" />
+											<button onclick="saveUa('live'); return false;"
+													class="weui-cell__control weui-btn weui-btn_default weui-vcode-btn">保存</button>
+										</div>
+									</div>
+									<div class="weui-cell" style="padding-top: 0;">
+										<div class="weui-cell__bd" id="live_ua_tip" style="font-size: 12px; color: #888; word-break: break-all;"></div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="weui-form" style="padding-top: 50px; min-height: 0;">
+						<div class="weui-form__text-area">
 							<h2 class="weui-form__title">本地文件</h2>
 						</div>
 						<input type="file" id="file_uploader" style="display:none;" onchange="uploadTip()" multiple />

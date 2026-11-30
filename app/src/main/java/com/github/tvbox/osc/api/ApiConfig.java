@@ -78,7 +78,6 @@ public class ApiConfig {
     private final JarLoader jarLoader = new JarLoader();
     private final JsLoader jsLoader = new JsLoader();
     private final IPyLoader pyLoader =  new pyLoader();
-    private final String userAgent = "okhttp/3.15";
 
     private final String requestAccept = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.9";
 
@@ -175,7 +174,7 @@ public class ApiConfig {
         System.out.println("API URL :" + configUrl);
         String configKey = TempKey;
         OkGo.<String>get(configUrl)
-                .headers("User-Agent", userAgent)
+                .headers("User-Agent", com.github.tvbox.osc.util.CustomUA.vod())
                 .headers("Accept", requestAccept)
                 .execute(new AbsCallback<String>() {
                     @Override
@@ -260,7 +259,7 @@ public class ApiConfig {
         boolean isJarInImg = jarUrl.startsWith("img+");
         jarUrl = jarUrl.replace("img+", "");
         OkGo.<File>get(jarUrl)
-                .headers("User-Agent", userAgent)
+                .headers("User-Agent", com.github.tvbox.osc.util.CustomUA.vod())
                 .headers("Accept", requestAccept)
                 .execute(new AbsCallback<File>() {
 

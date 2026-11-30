@@ -697,7 +697,8 @@ public class PlayActivity extends BaseActivity {
         return false;
     }
 
-    void playUrl(String url, HashMap<String, String> headers) {
+    void playUrl(String url, HashMap<String, String> srcHeaders) {
+        final HashMap<String, String> headers = com.github.tvbox.osc.util.CustomUA.applyVodPlay(srcHeaders);
         if (!Hawk.get(HawkConfig.VIDEO_PURIFY, true)) {
             startPlayUrl(url, headers);
             return;

@@ -201,10 +201,10 @@ public class LivePlayActivity extends BaseActivity {
                 }
             }
             if (!matchTo) {
-                header.put("User-Agent", "Lavf/59.27.100");
+                header.put("User-Agent", com.github.tvbox.osc.util.CustomUA.livePlay());
             }
         } catch (Exception e) {
-            header.put("User-Agent", "Lavf/59.27.100");
+            header.put("User-Agent", com.github.tvbox.osc.util.CustomUA.livePlay());
         }
         return header;
     }
@@ -1753,7 +1753,7 @@ public class LivePlayActivity extends BaseActivity {
             return;
         }
         showLoading();
-        OkGo.<String>get(url).execute(new AbsCallback<String>() {
+        OkGo.<String>get(url).headers("User-Agent", com.github.tvbox.osc.util.CustomUA.liveList()).execute(new AbsCallback<String>() {
 
             @Override
             public String convertResponse(okhttp3.Response response) throws Throwable {

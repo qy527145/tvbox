@@ -1,5 +1,7 @@
 package com.github.tvbox.osc.server;
 
+import com.github.tvbox.osc.util.CustomUA;
+
 import java.util.Map;
 
 import fi.iki.elonen.NanoHTTPD;
@@ -61,6 +63,13 @@ public class InputRequestProcess implements RequestProcess {
                             // 暂未实现
                             mDataReceiver.onPushReceived(params.get("url").trim());
                             break;
+                        }
+                        case "ua": {
+                            // 自定义 UA：type=vod|live，ua 为空则恢复默认
+                            String ua = params.get("ua");
+                            if ("vod".equals(params.get("type"))) CustomUA.setCustomVod(ua);
+                            else if ("live".equals(params.get("type"))) CustomUA.setCustomLive(ua);
+                            return RemoteServer.createJSONResponse(NanoHTTPD.Response.Status.OK, CustomUA.toJson());
                         }
                         case "mirror": {
                             //推送当前电影、电视剧……

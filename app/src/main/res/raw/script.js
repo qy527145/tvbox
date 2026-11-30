@@ -22,6 +22,25 @@ function push() {
     doAction('push', { url: $('#push_url').val() });
 }
 
+function renderUa(d) {
+    $('#vod_ua').val(d.vod);
+    $('#live_ua').val(d.live);
+    $('#vod_ua_tip').text('当前生效：' + (d.vod || d.vodDefault) + (d.vod ? '（自定义）' : '（默认）') + '　默认值：' + d.vodDefault);
+    $('#live_ua_tip').text('当前生效：' + (d.live ? d.live + '（自定义）' : '默认') +
+        '　默认值：列表拉取 ' + d.liveListDefault + '，播放 ' + d.livePlayDefault);
+}
+
+function loadUa() {
+    $.getJSON('/ua', renderUa);
+}
+
+function saveUa(type) {
+    $.post('/action', { do: 'ua', type: type, ua: $('#' + type + '_ua').val() }, function (d) {
+        renderUa(typeof d === 'string' ? JSON.parse(d) : d);
+        warnToast('UA 已保存');
+    });
+}
+
 function doAction(action, kv) {
     kv['do'] = action;
     // alert(JSON.stringify(kv));
@@ -273,6 +292,7 @@ function showPanel(id) {
 }
 
 $(function () {
+    loadUa();
     $('.weui-tabbar__item').on('click', function () {
         showPanel(parseInt($(this).attr('id').substr(3)));
     });

@@ -140,6 +140,9 @@ public class RemoteServer extends NanoHTTPD {
                         return process.doResponse(session, fileName, session.getParms(), null);
                     }
                 }
+                if (fileName.equals("/ua")) {
+                    return createJSONResponse(NanoHTTPD.Response.Status.OK, com.github.tvbox.osc.util.CustomUA.toJson());
+                }
                 if (fileName.equals("/media")) {
                     JSONObject jsonObject = new JSONObject();
                     try {
