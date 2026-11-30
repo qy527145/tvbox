@@ -11,7 +11,8 @@ android {
         targetSdkVersion 28
 
         python {
-            buildPython("D:/Programs/Python/Python38/python.exe")
+            // CI / 非 Windows 环境通过 CHAQUOPY_BUILD_PYTHON 指定构建用的 Python（需 3.8）
+            buildPython(System.getenv("CHAQUOPY_BUILD_PYTHON") ?: "D:/Programs/Python/Python38/python.exe")
             pip {
                 install "lxml"
                 install "ujson"

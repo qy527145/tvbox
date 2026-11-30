@@ -14,7 +14,7 @@ android {
         applicationId 'com.github.tvbox.osc.tk'
         targetSdkVersion 28
         versionCode 1
-        versionName "1.0.".concat(buildTime())
+        versionName System.getenv("TVBOX_VERSION_NAME") ?: "1.0.".concat(buildTime())
         multiDexEnabled true
         //设置room的Schema的位置
         javaCompileOptions {
@@ -28,10 +28,30 @@ android {
         exclude 'META-INF/DEPENDENCIES'
     }
 
+    // Release 签名：优先读环境变量（CI 通过 secrets 注入），未配置时退回 debug 签名，
+    // 保证产物始终可安装。
+    def releaseKeystore = System.getenv("TVBOX_KEYSTORE_FILE")
+    signingConfigs {
+        release {
+            if (releaseKeystore && file(releaseKeystore).exists()) {
+                storeFile file(releaseKeystore)
+                storePassword System.getenv("TVBOX_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("TVBOX_KEY_ALIAS")
+                keyPassword System.getenv("TVBOX_KEY_PASSWORD")
+            } else {
+                def debugConfig = signingConfigs.getByName("debug")
+                storeFile debugConfig.storeFile
+                storePassword debugConfig.storePassword
+                keyAlias debugConfig.keyAlias
+                keyPassword debugConfig.keyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled true
-
+            signingConfig signingConfigs.release
         }
     }
 
