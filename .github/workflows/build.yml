@@ -44,12 +44,21 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Chaquopy 12 的构建 Python 必须是 3.8；新版 runner 的 setup-python 已无 3.8，改用 uv 获取
       - name: Setup Python 3.8 (Chaquopy)
         if: matrix.mode == 'Python'
-        id: py
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.8'
+        uses: astral-sh/setup-uv@v6
+      - name: Install Python 3.8
+        if: matrix.mode == 'Python'
+        run: |
+          uv python install 3.8
+          PY=$(uv python find 3.8)
+          "$PY" --version
+          echo "CHAQUOPY_BUILD_PYTHON=$PY" >> "$GITHUB_ENV"
+
+      # Chaquopy 配置阶段会读取 local.properties，CI 上需要生成
+      - name: Create local.properties
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - name: Decode keystore
         env:
@@ -65,7 +74,6 @@ jobs:
 
       - name: Build APKs
         env:
-          CHAQUOPY_BUILD_PYTHON: ${{ steps.py.outputs.python-path }}
           TVBOX_KEYSTORE_PASSWORD: ${{ secrets.TVBOX_KEYSTORE_PASSWORD }}
           TVBOX_KEY_ALIAS: ${{ secrets.TVBOX_KEY_ALIAS }}
           TVBOX_KEY_PASSWORD: ${{ secrets.TVBOX_KEY_PASSWORD }}
