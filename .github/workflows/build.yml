@@ -81,7 +81,14 @@ jobs:
           if [ -n "$RELEASE_VERSION" ]; then
             export TVBOX_VERSION_NAME="${RELEASE_VERSION#v}"
           fi
-          ./gradlew assemble${{ matrix.mode }}Release --stacktrace --console=plain
+          M=${{ matrix.mode }}
+          # AGP 不生成 assemble<Mode>Release 这类部分组合任务，逐个列出 abi × brand 变体
+          ./gradlew \
+            :app:assembleArm64Generic${M}Release \
+            :app:assembleArm64Hisense${M}Release \
+            :app:assembleArmeabiGeneric${M}Release \
+            :app:assembleArmeabiHisense${M}Release \
+            --stacktrace --console=plain
 
       - name: Collect APKs
         run: |
