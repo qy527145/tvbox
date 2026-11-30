@@ -16,7 +16,7 @@ android {
             pip {
                 install "lxml"
                 install "ujson"
-                install "pyquery"
+                install "pyquery==2.0.0"  // 新版依赖 cssselect>=1.5，已不支持 Python 3.8
                 install "requests"
                 install "jsonpath"
                 install "cachetools"
