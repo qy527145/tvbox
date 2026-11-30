@@ -19,7 +19,9 @@ public class HawkConfig {
     public static final String EPG_HISTORY = "epg_history";
     public static final String PROXY_SERVER = "proxy_server";
     public static final String VOD_UA = "vod_ua";   // 点播源请求 UA，空=默认
-    public static final String LIVE_UA = "live_ua"; // 直播源请求/播放 UA，空=默认
+    public static final String LIVE_UA = "live_ua"; // 旧版直播 UA（已拆分，仅用于迁移）
+    public static final String LIVE_LIST_UA = "live_list_ua"; // 直播列表（txt/m3u）拉取 UA，空=默认
+    public static final String LIVE_PLAY_UA = "live_play_ua"; // 直播播放 UA（未命中 livePlayHeaders 时），空=默认
     // Settings
     public static final String DEBUG_OPEN = "debug_open";
     public static final String HOME_API = "home_api";

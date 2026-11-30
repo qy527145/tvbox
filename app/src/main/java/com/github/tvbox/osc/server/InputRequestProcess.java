@@ -65,10 +65,12 @@ public class InputRequestProcess implements RequestProcess {
                             break;
                         }
                         case "ua": {
-                            // 自定义 UA：type=vod|live，ua 为空则恢复默认
+                            // 自定义 UA：type=vod|live_list|live_play，ua 为空则恢复默认
                             String ua = params.get("ua");
-                            if ("vod".equals(params.get("type"))) CustomUA.setCustomVod(ua);
-                            else if ("live".equals(params.get("type"))) CustomUA.setCustomLive(ua);
+                            String type = params.get("type");
+                            if ("vod".equals(type)) CustomUA.setCustomVod(ua);
+                            else if ("live_list".equals(type)) CustomUA.setCustomLiveList(ua);
+                            else if ("live_play".equals(type)) CustomUA.setCustomLivePlay(ua);
                             return RemoteServer.createJSONResponse(NanoHTTPD.Response.Status.OK, CustomUA.toJson());
                         }
                         case "mirror": {

@@ -137,19 +137,34 @@
 										<div class="weui-cell__bd" id="vod_ua_tip" style="font-size: 12px; color: #888; word-break: break-all;"></div>
 									</div>
 								</div>
-								<div class="weui-cells__title">直播源 UA（直播列表拉取，及未命中 livePlayHeaders 时的直播播放）</div>
+								<div class="weui-cells__title">直播列表 UA（拉取 txt/m3u 直播列表）</div>
 								<div class="weui-cells">
 									<div class="weui-cell weui-cell_active weui-cell_vcode weui-cell_wrap">
 										<div class="weui-cell__bd weui-flex">
-											<input id="live_ua"
+											<input id="live_list_ua"
 													class="weui-input weui-cell__control weui-cell__control_flex"
-													type="text" value="" placeholder="直播源 User-Agent" />
-											<button onclick="saveUa('live'); return false;"
+													type="text" value="" placeholder="直播列表 User-Agent" />
+											<button onclick="saveUa('live_list'); return false;"
 													class="weui-cell__control weui-btn weui-btn_default weui-vcode-btn">保存</button>
 										</div>
 									</div>
 									<div class="weui-cell" style="padding-top: 0;">
-										<div class="weui-cell__bd" id="live_ua_tip" style="font-size: 12px; color: #888; word-break: break-all;"></div>
+										<div class="weui-cell__bd" id="live_list_ua_tip" style="font-size: 12px; color: #888; word-break: break-all;"></div>
+									</div>
+								</div>
+								<div class="weui-cells__title">直播播放 UA（未命中 livePlayHeaders 时的直播播放）</div>
+								<div class="weui-cells">
+									<div class="weui-cell weui-cell_active weui-cell_vcode weui-cell_wrap">
+										<div class="weui-cell__bd weui-flex">
+											<input id="live_play_ua"
+													class="weui-input weui-cell__control weui-cell__control_flex"
+													type="text" value="" placeholder="直播播放 User-Agent" />
+											<button onclick="saveUa('live_play'); return false;"
+													class="weui-cell__control weui-btn weui-btn_default weui-vcode-btn">保存</button>
+										</div>
+									</div>
+									<div class="weui-cell" style="padding-top: 0;">
+										<div class="weui-cell__bd" id="live_play_ua_tip" style="font-size: 12px; color: #888; word-break: break-all;"></div>
 									</div>
 								</div>
 							</div>

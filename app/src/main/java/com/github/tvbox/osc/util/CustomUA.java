@@ -26,16 +26,38 @@ public class CustomUA {
         return Hawk.get(HawkConfig.VOD_UA, "").trim();
     }
 
-    public static String getCustomLive() {
-        return Hawk.get(HawkConfig.LIVE_UA, "").trim();
+    public static String getCustomLiveList() {
+        migrateLegacyLive();
+        return Hawk.get(HawkConfig.LIVE_LIST_UA, "").trim();
+    }
+
+    public static String getCustomLivePlay() {
+        migrateLegacyLive();
+        return Hawk.get(HawkConfig.LIVE_PLAY_UA, "").trim();
+    }
+
+    /** 旧版本只有一个直播 UA（同时用于列表拉取和播放），迁移到拆分后的两项 */
+    private static void migrateLegacyLive() {
+        if (!Hawk.contains(HawkConfig.LIVE_UA)) return;
+        String old = Hawk.get(HawkConfig.LIVE_UA, "").trim();
+        Hawk.delete(HawkConfig.LIVE_UA);
+        if (old.isEmpty()) return;
+        if (!Hawk.contains(HawkConfig.LIVE_LIST_UA)) Hawk.put(HawkConfig.LIVE_LIST_UA, old);
+        if (!Hawk.contains(HawkConfig.LIVE_PLAY_UA)) Hawk.put(HawkConfig.LIVE_PLAY_UA, old);
     }
 
     public static void setCustomVod(String ua) {
         set(HawkConfig.VOD_UA, ua);
     }
 
-    public static void setCustomLive(String ua) {
-        set(HawkConfig.LIVE_UA, ua);
+    public static void setCustomLiveList(String ua) {
+        migrateLegacyLive();
+        set(HawkConfig.LIVE_LIST_UA, ua);
+    }
+
+    public static void setCustomLivePlay(String ua) {
+        migrateLegacyLive();
+        set(HawkConfig.LIVE_PLAY_UA, ua);
     }
 
     private static void set(String key, String ua) {
@@ -50,12 +72,12 @@ public class CustomUA {
     }
 
     public static String liveList() {
-        String ua = getCustomLive();
+        String ua = getCustomLiveList();
         return ua.isEmpty() ? defaultLiveList() : ua;
     }
 
     public static String livePlay() {
-        String ua = getCustomLive();
+        String ua = getCustomLivePlay();
         return ua.isEmpty() ? DEFAULT_LIVE_PLAY : ua;
     }
 
@@ -80,8 +102,9 @@ public class CustomUA {
         JsonObject o = new JsonObject();
         o.addProperty("vod", getCustomVod());
         o.addProperty("vodDefault", DEFAULT_VOD);
-        o.addProperty("live", getCustomLive());
+        o.addProperty("liveList", getCustomLiveList());
         o.addProperty("liveListDefault", defaultLiveList());
+        o.addProperty("livePlay", getCustomLivePlay());
         o.addProperty("livePlayDefault", DEFAULT_LIVE_PLAY);
         return o.toString();
     }

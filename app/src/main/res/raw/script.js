@@ -23,11 +23,15 @@ function push() {
 }
 
 function renderUa(d) {
+    function tip(v, def) {
+        return '当前生效：' + (v || def) + (v ? '（自定义）' : '（默认）') + '　默认值：' + def;
+    }
     $('#vod_ua').val(d.vod);
-    $('#live_ua').val(d.live);
-    $('#vod_ua_tip').text('当前生效：' + (d.vod || d.vodDefault) + (d.vod ? '（自定义）' : '（默认）') + '　默认值：' + d.vodDefault);
-    $('#live_ua_tip').text('当前生效：' + (d.live ? d.live + '（自定义）' : '默认') +
-        '　默认值：列表拉取 ' + d.liveListDefault + '，播放 ' + d.livePlayDefault);
+    $('#live_list_ua').val(d.liveList);
+    $('#live_play_ua').val(d.livePlay);
+    $('#vod_ua_tip').text(tip(d.vod, d.vodDefault));
+    $('#live_list_ua_tip').text(tip(d.liveList, d.liveListDefault));
+    $('#live_play_ua_tip').text(tip(d.livePlay, d.livePlayDefault));
 }
 
 function loadUa() {
